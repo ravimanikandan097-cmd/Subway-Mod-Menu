@@ -54,7 +54,7 @@ void *hack_thread(void *) {
         0x2447FE4, 0x2448310, 0x24483B0
     };
     for (int i = 0; i < 13; i++) {
-        gPatches.freeBuy[i] = MemoryPatch::createWithHex((const char *)"libil2cpp.so", r[i], std::string("20 00 80 D2 C0 03 5F D6"));
+        gPatches.freeBuy[i] = MemoryPatch::createWithHex(getAbsoluteAddress(targetLibName, r[i]), std::string("20 00 80 D2 C0 03 5F D6"));
     }
 #endif
     return NULL;
