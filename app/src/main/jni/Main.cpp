@@ -16,10 +16,6 @@
 #include "Menu/Menu.hpp"
 #include "Menu/Jni.hpp"
 #include "Includes/Macros.h"
-
-bool noDeath;
-int scoreMul = 1, coinsMul = 1;
-
 struct MemPatches { MemoryPatch freeBuy[13]; } gPatches;
 void Changes(JNIEnv *env, jclass clazz, jobject obj, jint featNum, jstring featName, jint value, jlong Lvalue, jboolean boolean, jstring text) {
 if (featNum == 0) for (int i = 0; i < 13; i++) boolean ? gPatches.freeBuy[i].Modify() : gPatches.freeBuy[i].Restore();
