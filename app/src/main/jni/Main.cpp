@@ -48,13 +48,13 @@ void *hack_thread(void *) {
         sleep(1);
     }
 #if defined(__aarch64__)
-    const char* r[13] = {
-        "0x3DF5A40", "0x3DF5A7C", "0x3DFA32C", "0x3DFA368", "0x250F8DC",
-        "0x2447DB4", "0x2447EB4", "0x244803C", "0x244813C", "0x2447F8C",
-        "0x2447FE4", "0x2448310", "0x24483B0"
+    uintptr_t r[13] = {
+        0x3DF5A40, 0x3DF5A7C, 0x3DFA32C, 0x3DFA368, 0x250F8DC,
+        0x2447DB4, 0x2447EB4, 0x244803C, 0x244813C, 0x2447F8C,
+        0x2447FE4, 0x2448310, 0x24483B0
     };
     for (int i = 0; i < 13; i++) {
-        gPatches.freeBuy[i] = MemoryPatch::createWithHex("libil2cpp.so", str2Offset(r[i]), "20 00 80 D2 C0 03 5F D6");
+        gPatches.freeBuy[i] = MemoryPatch::createWithHex((const char *)"libil2cpp.so", r[i], std::string("20 00 80 D2 C0 03 5F D6"));
     }
 #endif
     return NULL;
